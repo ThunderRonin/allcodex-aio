@@ -1,4 +1,4 @@
-name: Build and Deploy Stack
+name: Build and Push Images
 
 on:
   push:
@@ -70,27 +70,3 @@ jobs:
             ghcr.io/thunderronin/allcodex-portal:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
-
-  deploy:
-    name: Deploy to Cogitator
-    needs: build-and-push
-    runs-on: ubuntu-latest
-    steps:
-      - name: SSH Deploy
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.DEPLOY_HOST }}
-          username: ${{ secrets.DEPLOY_USER }}
-          key: ${{ secrets.DEPLOY_KEY }}
-          script: |
-            cd /opt/allcodex-aio
-            # Pull the latest compose file changes
-            git pull
-            # Log in to GHCR on the server using a Deploy Token or simply pull if public package,
-            # but since we push with GITHUB_TOKEN, packages might be private by default.
-            # To be safe, we can pull the images
-            docker compose pull
-            # Restart containers
-            docker compose up -d
-            # Clean up old dangling images to save disk space
-            docker image prune -a -f

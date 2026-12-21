@@ -1,15 +1,16 @@
-FROM node:22-alpine AS builder
+ARG BUN_IMAGE=oven/bun:1
+
+FROM ${BUN_IMAGE} AS builder
 
 WORKDIR /usr/src/app
 
-COPY allcodex-portal/package.json ./
-# Install dependencies from package.json dynamically to get a correct, fresh dependency tree
-RUN npm install
+COPY allcodex-portal/package.json allcodex-portal/bun.lock ./
+RUN bun install --frozen-lockfile
 
 COPY allcodex-portal ./
-RUN npm run build
+RUN bun run build
 
-FROM node:22-alpine
+FROM ${BUN_IMAGE}
 
 WORKDIR /usr/src/app
 
@@ -20,4 +21,4 @@ COPY --from=builder /usr/src/app/public ./public
 COPY --from=builder /usr/src/app/next.config.ts ./
 
 EXPOSE 3000
-CMD [ "npm", "run", "start" ]
+CMD [ "bun", "run", "start" ]
