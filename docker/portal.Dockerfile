@@ -19,6 +19,8 @@ COPY --from=builder /usr/src/app/node_modules ./node_modules
 COPY --from=builder /usr/src/app/.next ./.next
 COPY --from=builder /usr/src/app/public ./public
 COPY --from=builder /usr/src/app/next.config.ts ./
+COPY --from=builder /usr/src/app/server.ts ./
+COPY --from=builder /usr/src/app/lib/client-ip.ts ./lib/client-ip.ts
 
 EXPOSE 3000
 CMD [ "bun", "run", "start" ]
