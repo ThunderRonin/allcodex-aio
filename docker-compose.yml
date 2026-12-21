@@ -1,6 +1,23 @@
 version: '3.8'
 
 services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: allcodex-postgres
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - POSTGRES_USER=allknower
+      - POSTGRES_PASSWORD=allknower
+      - POSTGRES_DB=allknower
+    volumes:
+      - /srv/allcodex/postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U allknower -d allknower"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   core:
     image: ghcr.io/thunderronin/allcodex-core:dev
     build:
@@ -30,6 +47,9 @@ services:
       - /etc/allcodex/allknower.env
     volumes:
       - /srv/allcodex:/srv/allcodex
+    depends_on:
+      postgres:
+        condition: service_healthy
 
   portal:
     image: ghcr.io/thunderronin/allcodex-portal:dev
@@ -41,3 +61,5 @@ services:
     network_mode: host
     env_file:
       - /etc/allcodex/portal.env
+    depends_on:
+      - knower

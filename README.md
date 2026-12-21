@@ -32,7 +32,13 @@ Each service has its own README with setup instructions, features, and configura
 
 ## Quick Start
 
-### Prerequisites
+### Self-host with Docker (Linux host or VPS)
+
+The fastest path to a running stack (PostgreSQL, Core, AllKnower, Portal) is the Docker Compose guide: [docs.allcodex.allmaker.dev/self-hosting/docker](https://docs.allcodex.allmaker.dev/self-hosting/docker). The compose file requires Linux host networking and `/etc/allcodex` + `/srv/allcodex` paths (Docker Desktop on macOS/Windows is not supported).
+
+### From source
+
+#### Prerequisites
 
 - **Node.js 22.x** (Core requires Node 22 because Node 26 breaks better-sqlite3)
 - **Bun** (AllKnower and Portal)
