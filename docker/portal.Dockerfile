@@ -1,13 +1,12 @@
-FROM node:22-alpine AS builder
+FROM oven/bun:1 AS builder
 
 WORKDIR /usr/src/app
 
-COPY allcodex-portal/package.json ./
-# Install dependencies from package.json dynamically to get a correct, fresh dependency tree
-RUN npm install
+COPY allcodex-portal/package.json allcodex-portal/bun.lock ./
+RUN bun install --frozen-lockfile
 
 COPY allcodex-portal ./
-RUN npm run build
+RUN bun run build
 
 FROM node:22-alpine
 
